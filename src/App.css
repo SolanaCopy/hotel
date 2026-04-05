@@ -1,38 +1,3514 @@
-.App {
+﻿@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Ubuntu+Condensed&family=Ubuntu:wght@400;700&display=swap');
+
+:root {
+  --usdt-blue: #1e467a;
+  --usdt-blue-dark: #122a4a;
+  --usdt-blue-light: #4a80c2;
+  --usdt-gold: #e2b04c;
+  --usdt-gold-light: #f6e27a;
+  --usdt-gold-dark: #9d702e;
+  --usdt-gold-gradient: linear-gradient(180deg, #f6e27a 0%, #e2b04c 45%, #9d702e 100%);
+  --pixel: 4px;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  font-family: 'Ubuntu', sans-serif; /* Default to Ubuntu for better compatibility */
+  background: #000;
+  image-rendering: pixelated;
+}
+
+/* Use Press Start 2P only for specific retro elements */
+.logo-v2 {
+  background: var(--usdt-gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.5));
+  font-weight: bold;
+  font-family: 'Press Start 2P', cursive;
+}
+
+.btn-hotel-in, .btn-usdt-v2, .iso-avatar, .usdt-chat-bubble, .purse-value {
+  font-family: 'Press Start 2P', cursive;
+}
+
+.item-icon-v2, .icon, .meubi-sprite, .avatar-sprite, .tool-btn {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif !important;
+}
+
+/* SPLASH V2 */
+.usdt-splash-new {
+  height: 100vh;
+  width: 100vw;
+  background: url('https://images.habbo.com/habbo-web/america/nl/assets/images/backgrounds/hotel.c5bc8f85.png') center bottom no-repeat, #4a80c2;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.splash-ui {
+  background: rgba(255,255,255,0.9);
+  padding: 40px;
+  border: var(--pixel) solid #000;
   text-align: center;
+  color: #000;
+  width: 400px;
+  box-shadow: 10px 10px 0 rgba(0,0,0,0.2);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.logo-v2 { 
+  font-size: 3rem; 
+  color: #000;
+  margin-bottom: 20px; 
+  font-family: 'Ubuntu Condensed', sans-serif;
+  font-weight: bold;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.splash-tagline { 
+  font-size: 0.7rem; 
+  margin-bottom: 30px; 
+  line-height: 1.5; 
+  color: #333;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.btn-hotel-in {
+  background: #50b050;
+  color: #fff;
+  border: var(--pixel) solid #000;
+  padding: 15px 30px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.8rem;
+  cursor: pointer;
+  box-shadow: inset -4px -4px 0 rgba(0,0,0,0.2), inset 4px 4px 0 rgba(255,255,255,0.3);
+}
+
+.btn-hotel-in:hover { background: #60c060; transform: scale(1.05); }
+
+.btn-usdt-v2 {
+  background: #50b050;
+  color: #fff;
+  border: 3px solid #000;
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 0.6rem;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.btn-usdt-v2:hover { background: #60c060; }
+
+/* CLIENT V2 */
+.usdt-v2-client {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOP INFOBAR IMPROVEMENTS */
+.usdt-infobar {
+  height: 60px;
+  background: #2a2a2a;
+  border-bottom: 4px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  gap: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  z-index: 10000;
+}
+
+.infobar-left {
+  display: flex;
+  gap: 10px;
+}
+
+.infobar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.tool-btn-mini {
+  width: 45px; height: 45px;
+  background: #3a3a3a;
+  border: 3px solid #000;
+  border-radius: 4px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+  box-shadow: inset -3px -3px 0 rgba(0,0,0,0.3);
+}
+
+.tool-btn-mini.active {
+  background: #50b050;
+  border-color: #fff;
+  box-shadow: 0 0 10px #50b050;
+}
+
+.tool-btn-mini:hover {
+  background: #444;
+  transform: translateY(-2px);
+}
+
+.purse {
+  display: flex;
+  align-items: center;
+  background: #1a1a1a;
+  padding: 5px 12px;
+  border: 1px solid #444;
+  border-radius: 4px;
+}
+
+.purse-label { 
+  font-family: 'Ubuntu Condensed', sans-serif;
+  color: #888;
+  font-size: 0.7rem;
+  margin-right: 8px;
+  text-transform: uppercase;
+}
+
+.purse-value { 
+  color: #fff;
+  font-family: 'Ubuntu', sans-serif;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+.purse-value::after { content: ' USDT'; color: var(--usdt-gold); margin-left: 4px; font-size: 0.6rem; }
+
+.hc-badge {
+  background: #3a3a3a;
+  color: #fff;
+  padding: 6px 15px;
+  font-family: 'Ubuntu Condensed', sans-serif;
+  font-weight: bold;
+  font-size: 0.7rem;
+  border: 1px solid #555;
+  border-radius: 3px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hc-badge::before { content: 'ðŸ‘‘'; font-size: 0.8rem; }
+.hc-badge.active { 
+  background: var(--usdt-gold-gradient);
+  color: #000; 
+  border-color: #000; 
+  box-shadow: 0 0 10px rgba(226, 176, 76, 0.4);
+}
+.hc-badge:hover { filter: brightness(1.2); }
+
+.usdt-main-viewport {
+  flex: 1;
+  background: #4a80c2;
+  position: relative;
+  overflow: hidden;
+}
+
+/* HOTEL VIEW */
+.hotel-view-container {
+  height: 100%;
+  width: 100%;
+  background: url('https://images.habbo.com/habbo-web/america/nl/assets/images/backgrounds/hotel.c5bc8f85.png') center bottom no-repeat, #4a80c2;
+  background-size: cover;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  position: relative;
+}
+
+.hotel-tower {
+  display: none; /* We use the background image now */
+}
+
+.hotel-info-overlay {
+  background: rgba(255,255,255,0.95);
+  border: 4px solid #000;
+  padding: 30px;
+  color: #000;
+  text-align: center;
+  width: 350px;
+  box-shadow: 10px 10px 0 rgba(0,0,0,0.3);
+}
+
+.hotel-info-overlay h2 { 
+  font-size: 1rem; 
+  margin-bottom: 15px; 
+  font-family: 'Ubuntu Condensed', sans-serif;
+  text-transform: uppercase;
+}
+
+.hotel-info-overlay p { 
+  font-size: 0.6rem; 
+  margin-bottom: 25px; 
+  line-height: 1.4;
+}
+
+/* ROOM VIEW */
+.room-view { 
+  height: 100%; 
+  width: 100%; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  background: #0a0e17;
+  background-image: 
+    radial-gradient(ellipse 120% 80% at 50% 60%, rgba(30, 70, 122, 0.25) 0%, transparent 70%),
+    radial-gradient(circle at 20% 20%, rgba(226, 176, 76, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(74, 128, 194, 0.08) 0%, transparent 40%),
+    linear-gradient(180deg, #0d1520 0%, #0a0e17 50%, #060a10 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle animated ambient light in room */
+.room-view::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at 40% 30%, rgba(255,255,255,0.02) 0%, transparent 50%);
+  animation: ambientDrift 20s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes ambientDrift {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(3%, 2%) rotate(2deg); }
+}
+
+.iso-room-engine {
+  position: relative;
+  width: 1536px;
+  height: 1536px;
+  transform: rotateX(60deg) rotateZ(-45deg);
+  transform-style: preserve-3d;
+  filter: drop-shadow(30px 50px 60px rgba(0,0,0,0.7)) drop-shadow(0 0 120px rgba(30, 70, 122, 0.15));
+  transform-origin: center center;
+  z-index: 1;
+}
+
+.iso-floor {
+  position: absolute;
+  width: 100%; height: 100%;
+  background: #8faa8f;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 63px,
+      rgba(0,0,0,0.12) 63px,
+      rgba(0,0,0,0.12) 65px,
+      transparent 65px,
+      transparent 128px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 63px,
+      rgba(0,0,0,0.12) 63px,
+      rgba(0,0,0,0.12) 65px,
+      transparent 65px,
+      transparent 128px
+    );
+  background-size: 128px 128px;
+  border: 5px solid #2a2a2a;
+  box-shadow: inset 0 0 80px rgba(0,0,0,0.15);
+}
+
+.iso-tile { 
+  width: 128px; 
+  height: 128px; 
+  float: left; 
+  cursor: pointer; 
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 50%, rgba(0,0,0,0.04) 100%);
+  box-shadow: 
+    inset 1px 1px 0 rgba(255,255,255,0.15),
+    inset -1px -1px 0 rgba(0,0,0,0.08);
+}
+
+.iso-tile:nth-child(odd) {
+  background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 50%, rgba(0,0,0,0.06) 100%);
+}
+
+.iso-tile:hover { 
+  background: rgba(255,255,255,0.25);
+  box-shadow: 
+    inset 0 0 20px rgba(255,255,255,0.15),
+    inset 1px 1px 0 rgba(255,255,255,0.3);
+}
+
+.iso-wall { 
+  position: absolute; 
+  border: 5px solid #2a2a2a; 
+}
+
+.iso-wall.left { 
+  width: 100%; height: 640px; top: 0; 
+  transform: rotateX(-90deg); transform-origin: top; 
+  background: 
+    linear-gradient(180deg, #d6cfc0 0%, #c8bfad 40%, #bab09c 100%);
+  border-bottom: 16px solid #6b5d4f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Wallpaper pattern on left wall */
+.iso-wall.left::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 16px;
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 95px,
+      rgba(0,0,0,0.04) 95px,
+      rgba(0,0,0,0.04) 97px,
+      transparent 97px,
+      transparent 192px
+    );
+  pointer-events: none;
+}
+
+/* Window on left wall */
+.iso-wall.left::after {
+  content: '';
+  width: 200px;
+  height: 260px;
+  background: linear-gradient(180deg, #b8dff0 0%, #87ceeb 30%, #a0d8ef 60%, #d4eef8 100%);
+  border: 6px solid #5a4a3a;
+  border-radius: 4px;
+  box-shadow: 
+    inset 0 0 30px rgba(255,255,255,0.4),
+    inset 0 -40px 60px rgba(135, 206, 235, 0.3),
+    0 0 40px rgba(135, 206, 235, 0.2),
+    0 0 80px rgba(135, 206, 235, 0.1);
+  z-index: 1;
+}
+
+.iso-wall.right { 
+  width: 640px; height: 100%; left: 0; 
+  transform: rotateY(90deg); transform-origin: left; 
+  background: 
+    linear-gradient(90deg, #bab09c 0%, #c8bfad 40%, #b5aa96 100%);
+  border-right: 16px solid #5a4d3f;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Wallpaper pattern on right wall */
+.iso-wall.right::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 16px; bottom: 0;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 95px,
+      rgba(0,0,0,0.04) 95px,
+      rgba(0,0,0,0.04) 97px,
+      transparent 97px,
+      transparent 192px
+    );
+  pointer-events: none;
+}
+
+.iso-door {
+  position: absolute;
+  width: 200px;
+  height: 340px;
+  background: linear-gradient(135deg, #6b4226 0%, #4a2e16 40%, #3d2410 100%);
+  border: 5px solid #2a1a0a;
+  border-radius: 6px 6px 0 0;
+  bottom: 0;
+  right: 30px;
+  box-shadow: 
+    inset -15px 0 30px rgba(0,0,0,0.4),
+    inset 5px 5px 15px rgba(255,255,255,0.08),
+    -4px 0 15px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+/* Door panel detail */
+.iso-door::after {
+  content: '';
+  position: absolute;
+  top: 30px; left: 25px; right: 25px;
+  height: 120px;
+  border: 3px solid rgba(0,0,0,0.3);
+  border-radius: 3px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+}
+
+/* Door handle */
+.iso-door::before {
+  content: '';
+  position: absolute;
+  width: 14px; height: 14px;
+  background: radial-gradient(circle at 40% 35%, #f6e27a, #c9a030, #8b6914);
+  border: 2px solid #5a4000;
+  border-radius: 50%;
+  top: 55%; left: 15px;
+  box-shadow: 0 0 8px rgba(226, 176, 76, 0.4), inset 1px 1px 2px rgba(255,255,255,0.4);
+}
+
+.meubi-base {
+  position: absolute;
+  width: 128px;
+  height: 128px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 50%;
+  transform: scaleY(0.5);
+  bottom: 0;
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.meubi-sprite { 
+  transform: rotateZ(45deg) rotateX(-60deg); 
+  transform-origin: bottom center; 
+  display: block; 
+  font-size: 8rem; 
+  filter: drop-shadow(2px 3px 2px rgba(0,0,0,0.3)) drop-shadow(0 0 1px rgba(0,0,0,0.4));
+  position: relative;
+  bottom: 16px;
+  transition: filter 0.2s ease;
+}
+
+.placed-meubi:hover .meubi-sprite {
+  filter: drop-shadow(2px 3px 2px rgba(0,0,0,0.3)) drop-shadow(0 0 6px rgba(255,255,255,0.25));
+}
+.placed-meubi { cursor: pointer; pointer-events: auto; transition: transform 0.15s ease; }
+.placed-meubi:hover { transform: scale(1.08); }
+.placed-meubi:hover .meubi-action-label { display: block; }
+
+.meubi-action-label {
+  display: none;
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%) rotateZ(45deg) rotateX(-60deg);
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  font-size: 0.35rem;
+  padding: 4px 8px;
+  border: 1px solid #fff;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.placing-preview .meubi-sprite {
+  filter: brightness(1.5) drop-shadow(0 0 10px var(--usdt-gold));
+  animation: pulsePreview 1s infinite alternate;
+}
+
+@keyframes pulsePreview {
+  from { transform: rotateZ(45deg) rotateX(-60deg) scale(1); }
+  to { transform: rotateZ(45deg) rotateX(-60deg) scale(1.1); }
+}
+
+.iso-avatar {
+  position: absolute;
+  width: 128px;
+  height: 128px;
+  transform-style: preserve-3d;
+  z-index: 100;
+}
+
+.avatar-render {
+  width: 128px;
+  height: 220px;
+  transform: rotateZ(45deg) rotateX(-60deg);
+  transform-origin: bottom center;
+  image-rendering: pixelated;
+  position: absolute;
+  left: 64px; 
+  bottom: 30px; 
+  margin-left: -64px;
+  filter: drop-shadow(2px 4px 2px rgba(0,0,0,0.35)) drop-shadow(0 0 1px rgba(0,0,0,0.4));
+  transition: filter 0.2s ease;
+}
+
+.iso-avatar:hover .avatar-render {
+  filter: drop-shadow(2px 4px 2px rgba(0,0,0,0.35)) drop-shadow(0 0 6px rgba(255,255,255,0.25));
+}
+
+.iso-avatar.walking .avatar-render {
+  animation: habboWalkBounce 0.5s infinite;
+}
+
+@keyframes habboWalkBounce {
+  0% { transform: rotateZ(45deg) rotateX(-60deg) translateY(0); }
+  50% { transform: rotateZ(45deg) rotateX(-60deg) translateY(-2px); }
+  100% { transform: rotateZ(45deg) rotateX(-60deg) translateY(0); }
+}
+
+/* WINDOWS */
+.classic-window {
+  position: fixed; /* Use fixed for better visibility across scroll/viewport */
+  top: 80px; left: 20px; /* Position top-left below infobar */
+  background: #f0f0f0;
+  border: 4px solid #000;
+  display: flex;
+  flex-direction: column;
+  z-index: 99999 !important; /* Extremely high z-index */
+  box-shadow: 12px 12px 0 rgba(0,0,0,0.3);
+  min-width: 350px;
+  max-width: 450px;
+}
+
+.win-header {
+  background: #004a95;
+  color: #fff;
+  padding: 12px 15px;
+  font-family: 'Ubuntu Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 4px solid #000;
+  text-transform: uppercase;
+}
+
+.win-header .close-btn {
+  background: #ff3366;
+  border: 2px solid #000;
+  color: #fff;
+  width: 25px; height: 25px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem;
+  cursor: pointer;
+  box-shadow: inset -2px -2px 0 rgba(0,0,0,0.2);
+}
+
+.win-tabs { 
+  display: flex; 
+  background: #ccc; 
+  padding: 6px 6px 0 6px; 
+  gap: 4px; 
+}
+
+.win-tabs .tab { 
+  background: #888; 
+  border: 3px solid #000; 
+  border-bottom: none;
+  padding: 8px 20px; 
+  font-family: 'Ubuntu Condensed', sans-serif;
+  font-size: 0.8rem; 
+  cursor: pointer; 
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.win-tabs .tab.active { 
+  background: #f0f0f0; 
+  color: #000;
+  margin-top: -4px;
+  padding-top: 12px;
+}
+
+.win-body { 
+  padding: 20px; 
+  max-height: 60vh; 
+  overflow-y: auto; 
+  background: #f0f0f0;
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling for iOS */
+}
+
+.cat-grid-v2 { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); 
+  gap: 15px; 
+}
+
+.cat-item-v2 { 
+  background: #fff; 
+  border: 2px solid #000; 
+  border-radius: 6px;
+  padding: 15px; 
+  display: flex; 
+  flex-direction: column;
+  align-items: center; 
+  cursor: pointer;
+  transition: all 0.1s;
+  position: relative;
+  min-height: 200px;
+}
+
+.item-icon-v2 {
+  height: 80px;
+  width: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  background: rgba(0,0,0,0.03);
+  border-radius: 8px;
+  padding: 5px;
+}
+
+.item-icon-v2 img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.1));
+  transform: scale(1.4);
+}
+
+.cat-item-v2:hover { 
+  border-color: #004a95;
+  background: #f9f9f9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.cat-item-v2.hc-item { 
+  border-color: var(--usdt-gold); 
+  background: #fffdf0;
+}
+
+.roi-badge {
+  background: #4caf50;
   color: white;
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: bold;
+  display: inline-block;
+  margin-top: 5px;
+  margin-bottom: 2px;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
 }
 
-.App-link {
-  color: #61dafb;
+.yield-info {
+  font-size: 0.65rem;
+  color: #666;
+  margin-bottom: 8px;
+  font-weight: bold;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.catalog-price-tag {
+  background-image: url('https://images.habbo.com/habbo-web/america/nl/assets/images/shop/price_tag.12f17d20.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  padding: 5px 10px 5px 25px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.8rem;
+  display: inline-block;
+  margin-top: auto;
+}
+
+.item-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.item-meta .name {
+  font-family: 'UbuntuHabbo', 'Ubuntu Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #000;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.item-meta .price {
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 0.8rem;
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.inv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.inv-item { 
+  background: #fff; 
+  border: 3px solid #000; 
+  padding: 10px; 
+  text-align: center; 
+  cursor: pointer; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.inv-item .icon { font-size: 2.5rem; }
+.window-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.4); /* Slightly lighter overlay */
+  z-index: 99998;
+  backdrop-filter: blur(1px);
+}
+
+/* NAVIGATOR STYLING */
+.room-list-v2 {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.room-item-v2 {
+  background: #fff;
+  border: 2px solid #ccc;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.room-item-v2:hover {
+  border-color: #004a95;
+  background: #f9f9f9;
+}
+
+.room-item-v2.hc-room {
+  border-color: var(--usdt-gold);
+  background: #fffdf0;
+}
+
+.room-icon-v2 {
+  font-size: 2.5rem;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eee;
+  border-radius: 5px;
+}
+
+.room-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.room-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.room-name-row .name {
+  font-family: 'Ubuntu Condensed', sans-serif;
+  font-weight: bold;
+  font-size: 1rem;
+  color: #004a95;
+}
+
+.room-name-row .user-count {
+  font-size: 0.75rem;
+  color: #666;
+  background: #eee;
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+.room-owner {
+  font-size: 0.7rem;
+  color: #888;
+}
+
+.room-desc {
+  font-size: 0.75rem;
+  color: #444;
+  line-height: 1.2;
+}
+
+.btn-join-room {
+  background: #50b050;
+  color: #fff;
+  border: 2px solid #000;
+  padding: 8px 15px;
+  font-family: 'Ubuntu Condensed', sans-serif;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ========================================
+   LOBBY - Warm hotel reception with wood & marble
+   ======================================== */
+.room-type-lobby .iso-floor {
+  background: #8b6914;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.08) 0px,
+      transparent 2px,
+      transparent 62px,
+      rgba(0,0,0,0.1) 62px,
+      rgba(0,0,0,0.1) 64px,
+      transparent 64px,
+      transparent 126px,
+      rgba(255,255,255,0.08) 126px,
+      rgba(255,255,255,0.08) 128px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,0.08) 0px,
+      transparent 2px,
+      transparent 62px,
+      rgba(0,0,0,0.1) 62px,
+      rgba(0,0,0,0.1) 64px,
+      transparent 64px,
+      transparent 126px,
+      rgba(255,255,255,0.08) 126px,
+      rgba(255,255,255,0.08) 128px
+    );
+  background-size: 128px 128px;
+  box-shadow: inset 0 0 200px rgba(0,0,0,0.25);
+}
+
+.room-type-lobby .iso-tile {
+  background: linear-gradient(135deg, rgba(255,220,120,0.1) 0%, transparent 50%, rgba(0,0,0,0.08) 100%);
+}
+
+.room-type-lobby .iso-tile:nth-child(odd) {
+  background: linear-gradient(135deg, rgba(0,0,0,0.04) 0%, transparent 50%, rgba(255,220,120,0.06) 100%);
+}
+
+.room-type-lobby .iso-wall.left {
+  background: 
+    linear-gradient(180deg, #6b3a1a 0%, #8b4513 30%, #7a3c12 100%);
+  border-bottom: 18px solid #3d1a04;
+}
+
+.room-type-lobby .iso-wall.left::before {
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 90px,
+      rgba(255,200,100,0.06) 90px,
+      rgba(255,200,100,0.06) 96px,
+      transparent 96px,
+      transparent 192px
+    );
+}
+
+.room-type-lobby .iso-wall.left::after {
+  background: linear-gradient(180deg, #e8f4ff 0%, #fff 30%, #d4eef8 60%, #b8dff0 100%);
+  border-color: #3d1a04;
+  box-shadow: 
+    inset 0 0 40px rgba(255,255,255,0.6),
+    0 0 60px rgba(255, 255, 255, 0.3),
+    0 0 120px rgba(255, 220, 150, 0.15);
+}
+
+.room-type-lobby .iso-wall.right {
+  background: 
+    linear-gradient(90deg, #5a2d0e 0%, #8b4513 30%, #6b3a1a 100%);
+  border-right: 18px solid #3d1a04;
+}
+
+.room-type-lobby .iso-wall.right::before {
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 90px,
+      rgba(255,200,100,0.06) 90px,
+      rgba(255,200,100,0.06) 96px,
+      transparent 96px,
+      transparent 192px
+    );
+}
+
+.room-type-lobby .iso-door {
+  background: linear-gradient(135deg, #8b5e3c 0%, #6b4226 40%, #4a2e16 100%);
+  border-color: #2a1a0a;
+  box-shadow: 
+    inset -15px 0 30px rgba(0,0,0,0.4),
+    inset 5px 5px 15px rgba(255,200,100,0.1),
+    -4px 0 20px rgba(0,0,0,0.4);
+}
+
+/* ========================================
+   POOL - Tropical blue & white tiles
+   ======================================== */
+.room-type-pool .iso-floor {
+  background: #4da6c9;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.2) 0px, rgba(255,255,255,0.2) 2px,
+      transparent 2px, transparent 62px,
+      rgba(0,0,0,0.08) 62px, rgba(0,0,0,0.08) 66px,
+      transparent 66px, transparent 128px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,0.2) 0px, rgba(255,255,255,0.2) 2px,
+      transparent 2px, transparent 62px,
+      rgba(0,0,0,0.08) 62px, rgba(0,0,0,0.08) 66px,
+      transparent 66px, transparent 128px
+    );
+  background-size: 128px 128px;
+  box-shadow: inset 0 0 200px rgba(0,50,100,0.3);
+}
+
+.room-type-pool .iso-tile {
+  background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(100,200,255,0.08) 50%, transparent 100%);
+}
+
+.room-type-pool .iso-tile:nth-child(odd) {
+  background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.06) 50%, rgba(0,50,100,0.06) 100%);
+}
+
+.room-type-pool .iso-wall.left {
+  background: linear-gradient(180deg, #e8f0f0 0%, #d0e8e8 50%, #b8d8d8 100%);
+  border-bottom: 18px solid #6ba8b8;
+}
+
+.room-type-pool .iso-wall.left::after {
+  background: linear-gradient(180deg, #87ceeb 0%, #4da6c9 50%, #2e8bb8 100%);
+  border-color: #2a6a80;
+  box-shadow: 
+    inset 0 0 30px rgba(255,255,255,0.3),
+    0 0 50px rgba(77, 166, 201, 0.4),
+    0 0 100px rgba(77, 166, 201, 0.2);
+  animation: poolWaterShimmer 3s ease-in-out infinite alternate;
+}
+
+@keyframes poolWaterShimmer {
+  0% { box-shadow: inset 0 0 30px rgba(255,255,255,0.3), 0 0 50px rgba(77, 166, 201, 0.4); }
+  100% { box-shadow: inset 0 0 50px rgba(255,255,255,0.5), 0 0 80px rgba(77, 166, 201, 0.6); }
+}
+
+.room-type-pool .iso-wall.right {
+  background: linear-gradient(90deg, #b8d8d8 0%, #d0e8e8 50%, #c0dede 100%);
+  border-right: 18px solid #6ba8b8;
+}
+
+/* ========================================
+   TRADE - Industrial / Market style
+   ======================================== */
+.room-type-trade .iso-floor {
+  background: #7a7065;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,0.1) 0px, rgba(0,0,0,0.1) 2px,
+      transparent 2px, transparent 62px,
+      rgba(0,0,0,0.15) 62px, rgba(0,0,0,0.15) 66px,
+      transparent 66px, transparent 128px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0,0,0,0.1) 0px, rgba(0,0,0,0.1) 2px,
+      transparent 2px, transparent 62px,
+      rgba(0,0,0,0.15) 62px, rgba(0,0,0,0.15) 66px,
+      transparent 66px, transparent 128px
+    );
+  background-size: 128px 128px;
+  box-shadow: inset 0 0 180px rgba(0,0,0,0.3);
+}
+
+.room-type-trade .iso-tile {
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 50%, rgba(0,0,0,0.06) 100%);
+}
+
+.room-type-trade .iso-wall.left {
+  background: linear-gradient(180deg, #8b7355 0%, #a08060 50%, #8b7355 100%);
+  border-bottom: 18px solid #5a4a35;
+}
+
+.room-type-trade .iso-wall.left::after {
+  background: linear-gradient(180deg, #f5e6c8 0%, #e8d5a8 50%, #dcc898 100%);
+  border-color: #5a4a35;
+  width: 220px;
+  height: 160px;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.1), 0 0 30px rgba(245, 230, 200, 0.2);
+}
+
+.room-type-trade .iso-wall.right {
+  background: linear-gradient(90deg, #7a6545 0%, #8b7355 50%, #7a6545 100%);
+  border-right: 18px solid #5a4a35;
+}
+
+/* ========================================
+   VIP - Luxurious black & gold
+   ======================================== */
+.room-type-vip .iso-floor {
+  background: #1a1a1a;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(226,176,76,0.15) 0px, rgba(226,176,76,0.15) 2px,
+      transparent 2px, transparent 62px,
+      rgba(226,176,76,0.2) 62px, rgba(226,176,76,0.2) 66px,
+      transparent 66px, transparent 128px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(226,176,76,0.15) 0px, rgba(226,176,76,0.15) 2px,
+      transparent 2px, transparent 62px,
+      rgba(226,176,76,0.2) 62px, rgba(226,176,76,0.2) 66px,
+      transparent 66px, transparent 128px
+    );
+  background-size: 128px 128px;
+  box-shadow: inset 0 0 250px rgba(0,0,0,0.5);
+}
+
+.room-type-vip .iso-tile {
+  background: linear-gradient(135deg, rgba(226,176,76,0.08) 0%, transparent 50%, rgba(226,176,76,0.04) 100%);
+}
+
+.room-type-vip .iso-tile:nth-child(odd) {
+  background: linear-gradient(135deg, rgba(0,0,0,0.1) 0%, transparent 50%, rgba(226,176,76,0.06) 100%);
+}
+
+.room-type-vip .iso-tile:hover {
+  background: rgba(226,176,76,0.2);
+  box-shadow: inset 0 0 20px rgba(226,176,76,0.15);
+}
+
+.room-type-vip .iso-wall.left {
+  background: linear-gradient(180deg, #1a1a1a 0%, #222 50%, #1a1a1a 100%);
+  border-bottom: 18px solid #e2b04c;
+  border-color: #e2b04c;
+}
+
+.room-type-vip .iso-wall.left::before {
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 90px,
+      rgba(226,176,76,0.1) 90px,
+      rgba(226,176,76,0.1) 96px,
+      transparent 96px,
+      transparent 192px
+    );
+}
+
+.room-type-vip .iso-wall.left::after {
+  background: var(--usdt-gold-gradient);
+  border-color: #8b6914;
+  box-shadow: 
+    0 0 40px rgba(226, 176, 76, 0.5),
+    0 0 80px rgba(226, 176, 76, 0.2),
+    inset 0 0 20px rgba(255,255,255,0.2);
+  animation: vipGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes vipGlow {
+  0% { box-shadow: 0 0 40px rgba(226, 176, 76, 0.5), 0 0 80px rgba(226, 176, 76, 0.2); }
+  100% { box-shadow: 0 0 60px rgba(226, 176, 76, 0.7), 0 0 120px rgba(226, 176, 76, 0.3); }
+}
+
+.room-type-vip .iso-wall.right {
+  background: linear-gradient(90deg, #111 0%, #1a1a1a 50%, #111 100%);
+  border-right: 18px solid #e2b04c;
+  border-color: #e2b04c;
+}
+
+.room-type-vip .iso-wall.right::before {
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 90px,
+      rgba(226,176,76,0.1) 90px,
+      rgba(226,176,76,0.1) 96px,
+      transparent 96px,
+      transparent 192px
+    );
+}
+
+.room-type-vip .iso-door {
+  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+  border-color: #e2b04c;
+  box-shadow: 
+    inset -15px 0 30px rgba(0,0,0,0.6),
+    -4px 0 20px rgba(226, 176, 76, 0.3);
+}
+
+.room-type-vip .iso-door::before {
+  background: radial-gradient(circle at 40% 35%, #f6e27a, #e2b04c, #8b6914);
+  box-shadow: 0 0 15px rgba(226, 176, 76, 0.6);
+}
+
+/* ========================================
+   MY ROOM - Cozy personal room, soft green/blue
+   ======================================== */
+.room-type-my_room .iso-floor {
+  background: #8faa8f;
+}
+
+/* Light beam from window onto floor */
+.iso-floor::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  width: 35%;
+  height: 50%;
+  background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.04) 40%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.room-type-my_room .iso-tile {
+  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 50%, rgba(0,0,0,0.04) 100%);
+}
+
+.room-type-my_room .iso-tile:nth-child(odd) {
+  background: linear-gradient(135deg, rgba(0,0,0,0.02) 0%, transparent 50%, rgba(255,255,255,0.04) 100%);
+}
+
+.room-type-my_room .iso-wall.left {
+  background: linear-gradient(180deg, #c8d8e0 0%, #b8c8d0 50%, #a8b8c0 100%);
+  border-bottom: 16px solid #7a8a92;
+}
+
+.room-type-my_room .iso-wall.left::after {
+  background: linear-gradient(180deg, #c8e8ff 0%, #87ceeb 40%, #a0d8ef 70%, #d4eef8 100%);
+  border-color: #6a7a82;
+  box-shadow: 
+    inset 0 0 30px rgba(255,255,255,0.4),
+    0 0 40px rgba(135, 206, 235, 0.25);
+}
+
+.room-type-my_room .iso-wall.right {
+  background: linear-gradient(90deg, #a8b8c0 0%, #b8c8d0 50%, #a8b8c0 100%);
+  border-right: 16px solid #7a8a92;
+}
+
+/* ========================================
+   ROOM-VIEW BACKGROUND THEMES
+   ======================================== */
+
+/* Lobby - warm amber glow */
+.room-bg-lobby {
+  background-image: 
+    radial-gradient(ellipse 120% 80% at 50% 60%, rgba(139, 69, 19, 0.2) 0%, transparent 70%),
+    radial-gradient(circle at 30% 25%, rgba(255, 200, 100, 0.08) 0%, transparent 40%),
+    linear-gradient(180deg, #120a04 0%, #0a0e17 50%, #060a10 100%);
+}
+
+/* Pool - cool blue atmosphere */
+.room-bg-pool {
+  background-image: 
+    radial-gradient(ellipse 120% 80% at 50% 60%, rgba(77, 166, 201, 0.2) 0%, transparent 70%),
+    radial-gradient(circle at 60% 30%, rgba(135, 206, 235, 0.1) 0%, transparent 40%),
+    linear-gradient(180deg, #04101a 0%, #061520 50%, #040a10 100%);
+}
+
+/* Trade - warm neutral */
+.room-bg-trade {
+  background-image: 
+    radial-gradient(ellipse 120% 80% at 50% 60%, rgba(122, 112, 101, 0.2) 0%, transparent 70%),
+    radial-gradient(circle at 40% 35%, rgba(200, 180, 140, 0.06) 0%, transparent 40%),
+    linear-gradient(180deg, #0d0a06 0%, #0a0e17 50%, #060a10 100%);
+}
+
+/* VIP - dark with gold accents */
+.room-bg-vip {
+  background-image: 
+    radial-gradient(ellipse 120% 80% at 50% 60%, rgba(226, 176, 76, 0.12) 0%, transparent 70%),
+    radial-gradient(circle at 50% 40%, rgba(226, 176, 76, 0.06) 0%, transparent 50%),
+    linear-gradient(180deg, #050505 0%, #0a0808 50%, #050505 100%);
+}
+
+/* My Room - soft blue/green */
+.room-bg-my_room {
+  background-image: 
+    radial-gradient(ellipse 120% 80% at 50% 60%, rgba(143, 170, 143, 0.15) 0%, transparent 70%),
+    radial-gradient(circle at 35% 30%, rgba(135, 206, 235, 0.06) 0%, transparent 40%),
+    linear-gradient(180deg, #0a1015 0%, #0a0e17 50%, #060a10 100%);
+}
+
+.placed-meubi.readonly:hover {
+  transform: scale(1.04);
+}
+
+.placed-meubi.readonly {
+  cursor: pointer;
+}
+
+/* FLOATING CHAT IMPROVEMENTS (Habbo Style) */
+.floating-chat-container {
+  position: fixed;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.chat-area-v2 { 
+  width: 600px; 
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 2px solid #333;
+  border-radius: 8px;
+  padding: 3px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3), 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.chat-bar-avatar {
+  width: 32px;
+  height: 32px;
+  background: #eee;
+  border-right: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-right: 5px;
+}
+
+.usdt-chat-input {
+  flex: 1;
+  border: none !important;
+  background: transparent !important;
+  padding: 8px 12px;
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 0.95rem;
+  outline: none !important;
+  color: #000;
+  box-shadow: none !important;
+}
+
+.btn-chat-say {
+  background: #50b050;
+  color: #fff;
+  border: 2px solid #000;
+  border-radius: 3px;
+  padding: 5px 15px;
+  font-family: 'Ubuntu Condensed', sans-serif;
+  font-weight: bold;
+  font-size: 0.8rem;
+  cursor: pointer;
+  margin-left: 5px;
+  text-transform: uppercase;
+  transition: all 0.1s;
+}
+
+.btn-chat-say:hover { background: #60c060; }
+.btn-chat-say:active { transform: translateY(1px); }
+
+.hc-status-mini-floating {
+  background: rgba(0,0,0,0.7);
+  color: var(--usdt-gold);
+  padding: 4px 12px;
+  border: 1px solid var(--usdt-gold);
+  border-radius: 10px;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  pointer-events: auto;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.tool-btn.active {
+  background: #50b050;
+  border-color: #fff;
+  box-shadow: 0 0 20px #50b050;
+  transform: scale(1.1);
+}
+
+.tool-btn {
+  width: 60px; height: 60px; /* Even bigger for clarity */
+  background: #3a3a3a;
+  border: 4px solid #000;
+  border-radius: 8px;
+  font-size: 2rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+  color: #fff;
+  box-shadow: inset -4px -4px 0 rgba(0,0,0,0.3);
+}
+
+.tool-btn:hover {
+  background: #444;
+  transform: translateX(5px);
+}
+
+.tool-btn:active {
+  transform: translateY(2px);
+}
+
+/* BUBBLES */
+.usdt-chat-input:focus {
+  background: #f9f9f9 !important;
+}
+
+/* ========================================
+   CHAT LOG PANEL (History sidebar)
+   ======================================== */
+.chat-log-panel {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 300px;
+  max-height: 200px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 8px 10px;
+  z-index: 9000;
+  pointer-events: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.2) transparent;
+  backdrop-filter: blur(4px);
+}
+
+.chat-log-panel::-webkit-scrollbar {
+  width: 4px;
+}
+.chat-log-panel::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+}
+
+.chat-log-msg {
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.9);
+  padding: 3px 6px;
+  border-radius: 3px;
+  word-wrap: break-word;
+  line-height: 1.3;
+  animation: chatLogIn 0.2s ease-out;
+}
+
+.chat-log-msg.staff {
+  color: #ff99bb;
+}
+
+.chat-log-msg.mode-whisper {
+  color: rgba(255,255,255,0.5);
+  font-style: italic;
+}
+
+.chat-log-msg.mode-shout {
+  color: #fff;
+  font-weight: bold;
+}
+
+.chat-log-name {
+  font-weight: bold;
+  color: #7ec8ff;
+  margin-right: 4px;
+}
+
+.chat-log-msg.staff .chat-log-name {
+  color: #ff6699;
+}
+
+@keyframes chatLogIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================
+   SPEECH OVERLAY BUBBLES (flat, above avatars)
+   ======================================== */
+.speech-overlay-bubble {
+  position: absolute;
+  transform: translateX(-50%) translateY(-100%);
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 12px 12px 12px 4px;
+  padding: 6px 14px;
+  white-space: nowrap;
+  max-width: 320px;
+  z-index: 15000;
+  pointer-events: none;
+  animation: speechOverlayIn 0.3s ease-out;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25), 2px 2px 0 rgba(0,0,0,0.1);
+  font-family: 'Ubuntu', sans-serif;
+  margin-top: -8px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.speech-overlay-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 10px solid #000;
+}
+
+.speech-overlay-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid #fff;
+  z-index: 1;
+}
+
+.speech-overlay-name {
+  font-weight: 800;
+  color: #004a95;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  flex-shrink: 0;
+}
+
+.speech-overlay-text {
+  color: #000;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Whisper mode */
+.speech-overlay-bubble.mode-whisper {
+  background: #f0f0f0;
+  border-style: dashed;
+  border-color: #888;
+}
+
+.speech-overlay-bubble.mode-whisper .speech-overlay-text {
+  color: #666;
+  font-style: italic;
+}
+
+.speech-overlay-bubble.mode-whisper::after {
+  border-top-color: #888;
+}
+.speech-overlay-bubble.mode-whisper::before {
+  border-top-color: #f0f0f0;
+}
+
+/* Shout mode */
+.speech-overlay-bubble.mode-shout {
+  border-width: 3px;
+  background: #fff8e0;
+  border-color: #cc8800;
+}
+
+.speech-overlay-bubble.mode-shout .speech-overlay-text {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.speech-overlay-bubble.mode-shout::after {
+  border-top-color: #cc8800;
+}
+.speech-overlay-bubble.mode-shout::before {
+  border-top-color: #fff8e0;
+}
+
+@keyframes speechOverlayIn {
+  0% { transform: translateX(-50%) translateY(-90%) scale(0.7); opacity: 0; }
+  60% { transform: translateX(-50%) translateY(-102%) scale(1.03); opacity: 1; }
+  100% { transform: translateX(-50%) translateY(-100%) scale(1); opacity: 1; }
+}
+
+/* RESPONSIVE MOBILE FIXES */
+@media (max-width: 768px) {
+  .logo-v2 { font-size: 2rem; }
+  .splash-ui { width: 90%; padding: 20px; border-width: 2px; }
+  
+  .usdt-infobar { 
+    height: auto; 
+    flex-direction: column; 
+    padding: 10px; 
+    gap: 8px; 
   }
-  to {
-    transform: rotate(360deg);
+  
+  .infobar-left, .infobar-right { width: 100%; justify-content: space-around; }
+  
+  .purse { padding: 4px 8px; }
+  .hc-badge { padding: 4px 10px; font-size: 0.6rem; }
+
+  .iso-room-engine {
+    transform: rotateX(60deg) rotateZ(-45deg) scale(0.4);
+    margin-top: -50px;
+  }
+  
+  .classic-window {
+    top: 120px; /* Below stacked infobar */
+    left: 10px;
+    right: 10px;
+    min-width: 0;
+    max-width: none;
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.3);
+  }
+  
+  .chat-area-v2 {
+    width: 95vw;
+    padding: 4px;
+  }
+  
+  .chat-bar-avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+  }
+
+  .btn-chat-say {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+  }
+  
+  .usdt-chat-input {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+  
+  .cat-grid-v2 {
+    grid-template-columns: repeat(2, 1fr); /* Stay 2 columns if possible */
+    gap: 10px;
+  }
+  
+  .win-body {
+    max-height: 50vh;
   }
 }
+
+@media (max-width: 480px) {
+  .iso-room-engine {
+    transform: rotateX(60deg) rotateZ(-45deg) scale(0.3);
+  }
+  
+  .cat-grid-v2 {
+    grid-template-columns: 1fr; /* Single column on very small screens */
+  }
+
+  .item-icon-v2 {
+    width: 50px; height: 50px; font-size: 2rem;
+  }
+  
+  .win-header {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+}
+
+/* REAL HABBO ASSETS STYLING */
+.iso-object {
+  position: absolute;
+  width: 128px;
+  height: 128px;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placed-meubi { 
+  cursor: pointer; 
+  pointer-events: auto; 
+}
+
+.meubi-render {
+  width: 128px;
+  height: auto;
+  transform: rotateZ(45deg) rotateX(-60deg) scale(1.8);
+  transform-origin: bottom center;
+  image-rendering: pixelated;
+  position: relative;
+  bottom: 40px;
+  filter: drop-shadow(3px 5px 2px rgba(0,0,0,0.25)) drop-shadow(0 0 1px rgba(0,0,0,0.3));
+  transition: filter 0.2s ease;
+}
+
+.placed-meubi:hover .meubi-render {
+  filter: drop-shadow(3px 5px 2px rgba(0,0,0,0.25)) drop-shadow(0 0 8px rgba(255,255,255,0.3));
+}
+
+.meubi-sprite { 
+  transform: rotateZ(45deg) rotateX(-60deg) scale(1.5); 
+  transform-origin: bottom center; 
+  display: block; 
+  font-size: 6rem; 
+  filter: drop-shadow(0 0 1px #000);
+  position: relative;
+  bottom: 30px;
+}
+
+/* Specifieke fix voor de Draak en Ijsmachine */
+.type-dragon .meubi-render, .type-ice_cream .meubi-render {
+  transform: rotateZ(45deg) rotateX(-60deg) scale(2.2); /* Extra groot voor deze specials */
+}
+
+/* EXTREME REALISM ADDITIONS */
+.room-info-badge {
+  position: absolute;
+  top: 80px;
+  right: 20px;
+  background: rgba(10, 14, 23, 0.85);
+  border: 2px solid rgba(255,255,255,0.5);
+  border-radius: 10px;
+  padding: 15px 20px;
+  color: #fff;
+  min-width: 200px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+  z-index: 5000;
+  animation: slideInRight 0.5s ease-out;
+}
+
+.room-info-header {
+  font-family: "Ubuntu Condensed", sans-serif;
+  font-weight: bold;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #444;
+  padding-bottom: 5px;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.room-info-owner {
+  font-size: 0.7rem;
+  color: #aaa;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.chat-bar-avatar img {
+  width: 40px;
+  height: 40px;
+  margin-top: -10px;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+
+.avatar-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 10px;
+}
+
+.avatar-preset-item {
+  background: #fff;
+  border: 2px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.avatar-preset-item:hover {
+  border-color: #004a95;
+  background: #f0f8ff;
+}
+
+.avatar-preset-item.active {
+  border-color: #004a95;
+  background: #e0f0ff;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+}
+
+.avatar-preset-item img {
+  width: 50px;
+  height: 50px;
+  image-rendering: pixelated;
+}
+
+.avatar-preset-item span {
+  font-size: 0.7rem;
+  font-family: "Ubuntu Condensed", sans-serif;
+  margin-top: 5px;
+}
+
+.win-footer-action {
+  padding: 10px 20px 20px;
+  background: #f0f0f0;
+}
+
+/* AUTHENTIC HABBO WEB UI */
+:root {
+  --habbo-blue: #004a95;
+  --habbo-blue-dark: #00356a;
+  --habbo-green: #50b050;
+  --habbo-green-hover: #60c060;
+  --habbo-red: #ff3366;
+  --habbo-bg-light: #e9f1f8;
+}
+
+.habbo-web-header {
+  height: 50px;
+  background: var(--habbo-blue-dark);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 2px solid rgba(0,0,0,0.2);
+  z-index: 10001;
+}
+
+.habbo-logo-small {
+  height: 30px;
+  margin-right: 20px;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,0.5));
+}
+
+.habbo-nav-links {
+  display: flex;
+  gap: 15px;
+  height: 100%;
+}
+
+.nav-link-v3 {
+  color: #fff;
+  text-decoration: none;
+  font-family: "Ubuntu Condensed", sans-serif;
+  font-weight: bold;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  height: 100%;
+  border-bottom: 4px solid transparent;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+
+.nav-link-v3:hover {
+  background: rgba(255,255,255,0.1);
+  border-bottom-color: var(--usdt-gold);
+}
+
+.nav-link-v3.active {
+  border-bottom-color: #fff;
+  background: rgba(255,255,255,0.05);
+}
+
+/* BIG GREEN BUTTON REALISM */
+.btn-habbo-green {
+  background: var(--habbo-green);
+  color: #fff;
+  border: 3px solid #000;
+  padding: 12px 24px;
+  font-family: "Ubuntu Condensed", sans-serif;
+  font-weight: bold;
+  font-size: 1rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: inset -4px -4px 0 rgba(0,0,0,0.2), inset 4px 4px 0 rgba(255,255,255,0.3);
+  transition: all 0.1s;
+}
+
+.btn-habbo-green:hover {
+  background: var(--habbo-green-hover);
+  transform: translateY(-2px);
+}
+
+.btn-habbo-green:active {
+  transform: translateY(1px);
+  box-shadow: inset 4px 4px 0 rgba(0,0,0,0.2);
+}
+
+/* AUTHENTIC WINDOW HEADER */
+.win-header-v3 {
+  background: linear-gradient(180deg, #004a95 0%, #00356a 100%);
+  color: #fff;
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #000;
+}
+
+.close-btn-v3 {
+  background: var(--habbo-red);
+  border: 2px solid #000;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: inset -2px -2px 0 rgba(0,0,0,0.2);
+}
+
+.close-btn-v3:hover {
+  filter: brightness(1.2);
+}
+
+/* INTEGRATION FIXES */
+.usdt-infobar {
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.habbo-nav-links .nav-link-v3 {
+  cursor: pointer;
+}
+
+/* OFFICIAL HABBO FONTS */
+@font-face {
+  font-family: 'UbuntuHabbo';
+  src: url('https://images.habbo.com/habbo-web/america/nl/assets/fonts/UbuntuHabbo.724807d1.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body, html, .usdt-chat-bubble, .win-header-v3, .nav-link-v3, .btn-habbo-green {
+  font-family: 'UbuntuHabbo', 'Ubuntu', sans-serif !important;
+}
+
+/* HABBO FRIEND BAR (MESSENGER) */
+.friend-bar-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 45px;
+  background: rgba(0,0,0,0.85);
+  border-top: 1px solid rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  z-index: 9999;
+  backdrop-filter: blur(5px);
+}
+
+.friend-bar-me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 15px;
+  border-right: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.friend-bar-me img {
+  width: 35px;
+  height: 35px;
+  image-rendering: pixelated;
+  background: rgba(255,255,255,0.1);
+  border-radius: 5px;
+}
+
+.friend-list-mini {
+  display: flex;
+  gap: 5px;
+  padding-left: 15px;
+  overflow-x: auto;
+  flex: 1;
+}
+
+.friend-item-mini {
+  width: 35px;
+  height: 35px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.friend-item-mini:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-2px);
+}
+
+.friend-item-mini img {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.friend-status-dot {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  background: #50b050;
+  border: 2px solid #000;
+  border-radius: 50%;
+}
+
+/* HABBO TOOLBAR ICONS FROM SPRITE */
+.icon-habbo-sprite {
+  background-image: url('https://images.habbo.com/habbo-web/america/nl/assets/images/sprite.656447b3.png');
+  display: inline-block;
+}
+
+.icon-habbo-habbo { background-position: -466px -487px; width: 16px; height: 16px; }
+.icon-habbo-close { background-position: -262px -487px; width: 20px; height: 20px; }
+.icon-habbo-heart { background-position: -166px -107px; width: 26px; height: 24px; }
+
+/* REPOSITION CHAT FOR FRIEND BAR */
+.floating-chat-container {
+  bottom: 55px !important;
+}
+
+
+/* HABBO TOOLTIPS */
+[title] {
+  position: relative;
+}
+
+[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  border: 1px solid #fff;
+  z-index: 100000;
+  margin-bottom: 5px;
+  pointer-events: none;
+}
+
+/* HABBO PROFILE CARD */
+.profile-card-v3 {
+  background: #fff;
+  border: 3px solid #000;
+  width: 250px;
+  padding: 15px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100001;
+  box-shadow: 8px 8px 0 rgba(0,0,0,0.3);
+}
+
+.profile-header-v3 {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.profile-avatar-v3 {
+  width: 60px;
+  height: 60px;
+  background: #eee;
+  border: 2px solid #ccc;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-avatar-v3 img {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.profile-info-v3 h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #004a95;
+}
+
+.profile-motto-v3 {
+  font-size: 0.7rem;
+  color: #666;
+  font-style: italic;
+  margin-top: 5px;
+}
+
+.profile-actions-v3 {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* HABBO WINDOW TABS IMPROVEMENT */
+.win-tabs .tab {
+  border-radius: 5px 5px 0 0;
+  margin-right: 2px;
+  background: linear-gradient(180deg, #ccc 0%, #aaa 100%);
+  color: #333;
+}
+
+.win-tabs .tab.active {
+  background: #f0f0f0;
+  border-bottom: none;
+  font-weight: bold;
+}
+
+
+
+/* HABBO LOADING SCREEN */
+.habbo-loader {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 200000;
+  color: #fff;
+  font-family: 'UbuntuHabbo', sans-serif;
+}
+
+.habbo-loader-logo {
+  width: 150px;
+  margin-bottom: 20px;
+  animation: pulse 2s infinite;
+}
+
+.habbo-loader-bar {
+  width: 200px;
+  height: 20px;
+  background: #333;
+  border: 2px solid #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.habbo-loader-fill {
+  height: 100%;
+  background: #50b050;
+  width: 0%;
+  animation: loadProgress 2s forwards;
+}
+
+@keyframes loadProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+/* IMPROVED CURRENCY BAR */
+.currency-bar-v3 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.currency-item {
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 2px 10px 2px 30px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.8rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 60px;
+}
+
+.currency-icon {
+  position: absolute;
+  left: -5px;
+  width: 30px;
+  height: 30px;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.icon-credits { background-image: url('https://images.habbo.com/c_images/catalogue/icon_9.png'); }
+.icon-duckets { background-image: url('https://images.habbo.com/c_images/catalogue/icon_1.png'); filter: hue-rotate(180deg); }
+.icon-diamonds { background-image: url('https://images.habbo.com/c_images/catalogue/icon_17.png'); }
+
+/* ROOM SETTINGS MODAL */
+.room-settings-v3 {
+  background: #f0f0f0;
+  width: 400px;
+}
+
+.settings-row {
+  padding: 10px 0;
+  border-bottom: 1px solid #ccc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.settings-label {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+
+
+/* AVATAR ACTIONS MENU */
+.avatar-actions-menu {
+  background: rgba(0,0,0,0.8);
+  border: 2px solid #fff;
+  border-radius: 5px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+}
+
+.action-btn {
+  color: #fff;
+  padding: 8px 15px;
+  font-size: 0.7rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.1s;
+}
+
+.action-btn:hover {
+  background: var(--habbo-blue);
+}
+
+/* DANCE ANIMATION */
+@keyframes habboDance {
+  0% { transform: rotateZ(45deg) rotateX(-60deg) translateX(0); }
+  25% { transform: rotateZ(45deg) rotateX(-60deg) translateX(5px); }
+  50% { transform: rotateZ(45deg) rotateX(-60deg) translateX(0); }
+  75% { transform: rotateZ(45deg) rotateX(-60deg) translateX(-5px); }
+  100% { transform: rotateZ(45deg) rotateX(-60deg) translateX(0); }
+}
+
+.anim-dance {
+  animation: habboDance 0.5s infinite;
+}
+
+/* OFFICIAL NEWS SECTION */
+.hotel-news-card {
+  background: #fff;
+  border: 3px solid #000;
+  margin-top: 20px;
+  padding: 15px;
+  text-align: left;
+  display: flex;
+  gap: 15px;
+  max-width: 500px;
+}
+
+.news-image {
+  width: 100px;
+  height: 100px;
+  background: #eee;
+  border: 2px solid #ccc;
+  background-image: url('https://images.habbo.com/habbo-web/america/nl/assets/images/app_summary_image-1200x628.4a5856c5.png');
+  background-size: cover;
+}
+
+.news-content h4 {
+  margin: 0 0 5px 0;
+  color: var(--habbo-blue);
+}
+
+.news-content p {
+  font-size: 0.7rem;
+  color: #666;
+  margin: 0;
+}
+
+
+
+/* MESSENGER WINDOW STYLES */
+.messenger-v3 {
+  width: 300px;
+  max-height: 400px;
+}
+
+.messenger-body {
+  display: flex;
+  flex-direction: column;
+  height: 300px;
+  background: #fff;
+}
+
+.messenger-chat-history {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+
+.msg-received {
+  background: #f1f1f1;
+  padding: 5px 10px;
+  border-radius: 5px;
+  align-self: flex-start;
+}
+
+.msg-sent {
+  background: #e1f5fe;
+  padding: 5px 10px;
+  border-radius: 5px;
+  align-self: flex-end;
+}
+
+.messenger-input-area {
+  padding: 10px;
+  border-top: 1px solid #ccc;
+  display: flex;
+  gap: 5px;
+}
+
+
+
+/* REFINED CHAT BUBBLES - see main definition below */
+
+/* ROOM SIDEBAR */
+.room-sidebar-v3 {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
+}
+
+.sidebar-btn-v3 {
+  width: 42px;
+  height: 42px;
+  background: rgba(0,0,0,0.65);
+  border: 2px solid rgba(255,255,255,0.6);
+  border-radius: 8px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.sidebar-btn-v3:hover {
+  background: rgba(30, 70, 122, 0.8);
+  border-color: #fff;
+  transform: scale(1.1);
+  box-shadow: 0 4px 15px rgba(30, 70, 122, 0.4);
+}
+
+/* PRICE TAGS */
+.catalog-price-tag {
+  background-image: url('https://images.habbo.com/habbo-web/america/nl/assets/images/shop/price_tag.12f17d20.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  padding: 5px 10px 5px 25px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.8rem;
+  display: inline-block;
+  margin-top: 5px;
+}
+
+/* HABBO ALERT */
+.habbo-alert-v3 {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border: 3px solid #000;
+  padding: 25px;
+  width: 350px;
+  z-index: 200005;
+  text-align: center;
+  box-shadow: 10px 10px 0 rgba(0,0,0,0.3);
+}
+
+.habbo-alert-v3::before {
+  content: url('https://images.habbo.com/habbo-web/america/nl/assets/images/teaser_frank_unsure.1bb317b2.png');
+  display: block;
+  margin-bottom: 15px;
+}
+
+.habbo-alert-v3 h3 {
+  color: var(--habbo-blue);
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+}
+
+.habbo-alert-v3 p {
+  font-size: 0.8rem;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+
+
+/* REAL HABBO BUTTONS (3D STYLE) */
+.btn-habbo-green, .btn-habbo-blue, .btn-habbo-red {
+  position: relative;
+  border: 2px solid #000;
+  border-radius: 4px;
+  color: #fff;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 8px 20px;
+  font-size: 0.8rem;
+  transition: all 0.1s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.3);
+}
+
+.btn-habbo-green {
+  background: #50b050;
+  border-bottom: 4px solid #3a803a;
+}
+.btn-habbo-green:hover {
+  background: #60c060;
+}
+.btn-habbo-green:active {
+  border-bottom-width: 2px;
+  margin-top: 2px;
+}
+
+.btn-habbo-gold {
+  background: var(--usdt-gold-gradient);
+  border: 2px solid #000;
+  border-bottom: 4px solid var(--usdt-gold-dark);
+  color: #000;
+  text-shadow: none;
+}
+.btn-habbo-gold:hover { filter: brightness(1.1); }
+.btn-habbo-gold:active { border-bottom-width: 2px; margin-top: 2px; }
+
+.btn-habbo-blue {
+  background: #004a95;
+  border-bottom: 4px solid #00356a;
+}
+.btn-habbo-blue:hover {
+  background: #0056ad;
+}
+.btn-habbo-blue:active {
+  border-bottom-width: 2px;
+  margin-top: 2px;
+}
+
+/* AUTHENTIC BOTTOM TOOLBAR */
+.usdt-infobar {
+  background: rgba(0,0,0,0.8) !important;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  height: 50px !important;
+  padding: 0 15px !important;
+}
+
+.infobar-left {
+  display: flex;
+  gap: 8px;
+}
+
+.tool-btn-mini {
+  width: 36px !important;
+  height: 36px !important;
+  background: #004a95 !important;
+  border: 2px solid #000 !important;
+  border-bottom: 4px solid #00356a !important;
+  border-radius: 5px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.1s;
+}
+
+.tool-btn-mini:hover {
+  background: #0056ad !important;
+  transform: translateY(-2px);
+}
+
+.tool-btn-mini:active {
+  border-bottom-width: 2px !important;
+  transform: translateY(2px);
+}
+
+.tool-btn-mini.active {
+  background: #fff !important;
+  border-bottom: 4px solid #ccc !important;
+}
+
+.tool-btn-mini.active .icon-habbo-sprite {
+  filter: brightness(0); /* Black icons on white background when active */
+}
+
+/* ICONS FOR TOOLBAR */
+.icon-nav-mini { background-position: -170px -487px; width: 22px; height: 22px; }
+.icon-shop-mini { background-position: -194px -487px; width: 22px; height: 22px; }
+.icon-inv-mini { background-position: -223px -163px; width: 22px; height: 22px; }
+
+/* REFINED NAV LINKS */
+.nav-link-v3 {
+  border-bottom: 4px solid transparent !important;
+  position: relative;
+}
+
+.nav-link-v3.active {
+  background: rgba(255,255,255,0.1) !important;
+  border-bottom-color: #fff !important;
+}
+
+.nav-link-v3::before {
+  content: '';
+  display: block;
+  margin: 0 auto 2px;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,0.5));
+}
+
+.nav-link-hotel::before { background-image: url('https://images.habbo.com/habbo-web/america/nl/assets/images/sprite.656447b3.png'); background-position: -170px -487px; width: 22px; height: 22px; }
+.nav-link-nav::before { background-image: url('https://images.habbo.com/habbo-web/america/nl/assets/images/sprite.656447b3.png'); background-position: -445px -434px; width: 22px; height: 22px; }
+.nav-link-shop::before { background-image: url('https://images.habbo.com/habbo-web/america/nl/assets/images/sprite.656447b3.png'); background-position: -194px -487px; width: 22px; height: 22px; }
+.nav-link-inv::before { background-image: url('https://images.habbo.com/habbo-web/america/nl/assets/images/sprite.656447b3.png'); background-position: -223px -163px; width: 22px; height: 22px; }
+
+
+
+/* AUTHENTIC WINDOW HEADER */
+.win-header-v3 {
+  background: linear-gradient(180deg, #004a95 0%, #00356a 100%) !important;
+  color: #fff !important;
+  border-bottom: 2px solid #000 !important;
+  padding: 10px 15px !important;
+  font-family: 'UbuntuHabbo', sans-serif !important;
+  font-weight: bold !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  border-radius: 4px 4px 0 0 !important;
+}
+
+.close-btn-v3 {
+  width: 20px;
+  height: 20px;
+  background-image: url('https://images.habbo.com/habbo-web/america/nl/assets/images/sprite.656447b3.png');
+  background-position: -262px -487px;
+  cursor: pointer;
+  opacity: 1 !important;
+}
+
+.close-btn-v3:hover {
+  filter: brightness(1.2);
+}
+
+
+
+.btn-habbo-red {
+  background: #ff3366;
+  border-bottom: 4px solid #cc0033;
+}
+.btn-habbo-red:hover {
+  background: #ff4d79;
+}
+.btn-habbo-red:active {
+  border-bottom-width: 2px;
+  margin-top: 2px;
+}
+
+
+
+.btn-chat-say {
+  background: #50b050;
+  border: 2px solid #000;
+  border-bottom: 4px solid #3a803a;
+  color: #fff;
+  font-weight: bold;
+  padding: 5px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'UbuntuHabbo', sans-serif;
+  text-transform: uppercase;
+}
+.btn-chat-say:hover {
+  background: #60c060;
+}
+
+
+
+/* HABBO PURSE DROPDOWN */
+.purse-dropdown-v4 {
+  position: absolute;
+  top: 55px;
+  right: 15px;
+  width: 280px;
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 6px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  z-index: 10002;
+  overflow: hidden;
+  font-family: 'UbuntuHabbo', sans-serif;
+}
+
+.purse-header-v4 {
+  background: #2a9cde;
+  color: #fff;
+  padding: 10px 15px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  border-bottom: 2px solid #000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.purse-body-v4 {
+  padding: 10px;
+  background: #e9f1f8;
+}
+
+.purse-row-v4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 5px;
+}
+
+.purse-row-v4 .currency-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.purse-row-v4 .currency-value {
+  font-weight: bold;
+  color: #000;
+}
+
+/* HABBO NOTIFICATION TOAST */
+.habbo-toast-container {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 200010;
+}
+
+.habbo-toast-v4 {
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 5px;
+  padding: 12px 15px;
+  min-width: 250px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+  animation: slideInRight 0.3s ease-out;
+  cursor: pointer;
+}
+
+.habbo-toast-v4::before {
+  content: '';
+  width: 30px;
+  height: 30px;
+  background-image: url('https://images.habbo.com/habbo-web/america/nl/assets/images/sprite.656447b3.png');
+  background-position: -466px -487px; /* Habbo Icon */
+}
+
+.habbo-toast-content {
+  flex: 1;
+}
+
+.habbo-toast-title {
+  font-weight: bold;
+  font-size: 0.85rem;
+  color: var(--habbo-blue);
+}
+
+.habbo-toast-text {
+  font-size: 0.75rem;
+  color: #333;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* REAL BIG GREEN BUTTON */
+.btn-habbo-green-big {
+  background-color: #00ab54 !important;
+  border: 2px solid #000 !important;
+  border-bottom: 4px solid #006743 !important;
+  color: #fff !important;
+  padding: 15px 30px !important;
+  font-size: 1.1rem !important;
+  font-weight: bold !important;
+  text-transform: uppercase !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.5) !important;
+  transition: all 0.1s !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.btn-habbo-green-big:hover {
+  background-color: #00c060 !important;
+  transform: translateY(-2px);
+}
+
+.btn-habbo-green-big:active {
+  border-bottom-width: 2px !important;
+  transform: translateY(2px);
+}
+
+
+
+/* Old chat bubble class - no longer used, kept for reference */
+
+/* HABBO PROFILE STATUS */
+.profile-status-v4 {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.65rem;
+  background: #eee;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+}
+
+.status-dot-v4 {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ccc;
+}
+
+.status-dot-v4.online {
+  background: #50b050;
+  box-shadow: 0 0 5px #50b050;
+}
+
+
+
+/* HABBO CONTEXT MENU */
+.habbo-context-menu {
+  position: fixed;
+  background: rgba(0,0,0,0.85);
+  border: 2px solid #fff;
+  border-radius: 6px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 200000;
+  min-width: 120px;
+  box-shadow: 4px 4px 15px rgba(0,0,0,0.5);
+}
+
+.context-item-v4 {
+  color: #fff;
+  padding: 8px 12px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.1s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.context-item-v4:hover {
+  background: var(--habbo-blue);
+}
+
+.context-item-v4.trade::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background-image: url('https://images.habbo.com/habbo-web/america/nl/assets/images/sprite.656447b3.png');
+  background-position: -243px -187px; /* Trade Icon Placeholder */
+}
+
+/* REFINED ROOM INFO (DETAILED) */
+.room-details-v4 {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 6px;
+  z-index: 10005;
+  box-shadow: 10px 10px 0 rgba(0,0,0,0.3);
+}
+
+.details-header-v4 {
+  background: #103960;
+  color: #fff;
+  padding: 15px;
+  font-weight: bold;
+  border-radius: 4px 4px 0 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.details-body-v4 {
+  padding: 20px;
+  background: #e9f1f8;
+}
+
+.details-row-v4 {
+  display: flex;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 5px;
+}
+
+.details-label-v4 {
+  width: 120px;
+  font-weight: bold;
+  color: #103960;
+  font-size: 0.8rem;
+}
+
+.details-value-v4 {
+  flex: 1;
+  color: #333;
+  font-size: 0.8rem;
+}
+
+/* CHAT MODE SELECTOR - see main definition below */
+
+
+
+/* Old chat mode styling - replaced by head-bubble modes */
+
+.chat-mode-selector {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  background: rgba(0,0,0,0.8);
+  border: 1px solid #fff;
+  border-radius: 4px;
+  z-index: 1000;
+  width: 80px;
+}
+
+.chat-mode-btn {
+  padding: 5px;
+  color: #fff;
+  font-size: 0.65rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+  font-weight: bold;
+}
+
+.chat-mode-btn:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.chat-mode-btn.active {
+  background: var(--habbo-blue);
+}
+
+/* ROOM BADGE REFINEMENT */
+.room-info-badge {
+  background: rgba(0,0,0,0.7) !important;
+  border: 2px solid rgba(255,255,255,0.6) !important;
+  border-radius: 10px !important;
+  padding: 12px 18px !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.room-info-badge:hover {
+  transform: scale(1.03);
+  background: rgba(0,0,0,0.85) !important;
+  border-color: #fff !important;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.5);
+}
+
+
+
+/* CHAT COLORS FOR MODES - see main definition above */
+
+
+
+/* HABBO TRADING WINDOW */
+.trading-window-v4 {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 6px;
+  z-index: 100006;
+  box-shadow: 10px 10px 0 rgba(0,0,0,0.3);
+  font-family: 'UbuntuHabbo', sans-serif;
+}
+
+.trading-body {
+  display: flex;
+  padding: 15px;
+  gap: 15px;
+  background: #e9f1f8;
+}
+
+.trading-side {
+  flex: 1;
+  background: #fff;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.trading-header {
+  font-weight: bold;
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+  color: var(--habbo-blue);
+  text-align: center;
+}
+
+.trading-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  height: 120px;
+  overflow-y: auto;
+}
+
+.trading-slot {
+  width: 40px;
+  height: 40px;
+  background: #eee;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.trading-footer {
+  padding: 15px;
+  border-top: 2px solid #000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* INVENTORY TABS */
+.inventory-tabs-v4 {
+  display: flex;
+  gap: 2px;
+  padding: 0 10px;
+  margin-bottom: -2px;
+}
+
+.inv-tab-v4 {
+  background: #ccc;
+  border: 2px solid #000;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  padding: 5px 15px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.inv-tab-v4.active {
+  background: #fff;
+  z-index: 2;
+}
+
+/* Old colored chat bubbles - replaced by head-bubble + chat-log */
+
+/* QUEST TOAST */
+.quest-toast-v4 {
+  position: fixed;
+  left: 20px;
+  top: 100px;
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 6px;
+  padding: 10px;
+  width: 200px;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 1000;
+  animation: slideInLeft 0.5s ease-out;
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+
+
+/* MAINTENANCE SCREEN */
+.maintenance-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #001726;
+  z-index: 300000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: 'UbuntuHabbo', sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+
+.maintenance-frank {
+  width: 118px;
+  height: 88px;
+  background: url('https://images.habbo.com/habbo-web/america/nl/assets/images/teaser_frank_closed.88816de8.png');
+  margin-bottom: 30px;
+}
+
+.maintenance-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+/* IMPROVED SPLASH WITH REGISTRATION TEASER */
+.usdt-splash-v5 {
+  background: linear-gradient(135deg, #004a95 0%, #001726 100%);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.registration-teaser {
+  position: absolute;
+  right: -50px;
+  bottom: 0;
+  width: 546px;
+  height: 465px;
+  background: url('https://images.habbo.com/habbo-web/america/nl/assets/images/teaser_registration.171e1aec.png') no-repeat;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* AVATAR POSE SELECTOR (CONTEXT) */
+.pose-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 10px;
+}
+
+.pose-item {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid #fff;
+  border-radius: 4px;
+  padding: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pose-item:hover {
+  background: var(--habbo-blue);
+}
+
+
+
+.empty-inventory {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 40px 0;
+  text-align: center;
+}
+
+/* ========================================
+   CHARACTER CREATOR
+   ======================================== */
+.creator-screen {
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #004a95 0%, #001726 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.creator-container {
+  background: #fff;
+  border: 4px solid #000;
+  border-radius: 8px;
+  width: 750px;
+  max-height: 90vh;
+  box-shadow: 12px 12px 0 rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: creatorSlideIn 0.4s ease-out;
+}
+
+@keyframes creatorSlideIn {
+  from { transform: translateY(30px) scale(0.95); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.creator-header {
+  background: linear-gradient(180deg, #004a95 0%, #002d5e 100%);
+  color: #fff;
+  padding: 20px 25px 15px;
+  text-align: center;
+  border-bottom: 4px solid #000;
+}
+
+.creator-title {
+  font-family: 'Ubuntu Condensed', sans-serif;
+  font-size: 1.4rem;
+  margin: 5px 0 3px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.creator-subtitle {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  margin: 0;
+}
+
+.creator-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* LEFT: PREVIEW */
+.creator-preview {
+  width: 240px;
+  min-width: 240px;
+  background: linear-gradient(180deg, #e9f1f8 0%, #d0e0f0 100%);
+  border-right: 3px solid #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 15px;
+  gap: 15px;
+}
+
+.creator-preview-stage {
+  width: 180px;
+  height: 220px;
+  background: linear-gradient(180deg, #c8ddf0 0%, #a8c8e8 100%);
+  border: 3px solid #6a9fd8;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.creator-preview-stage::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.08));
+  pointer-events: none;
+}
+
+.creator-avatar-img {
+  image-rendering: pixelated;
+  transform: scale(1.8);
+  transform-origin: center 60%;
+  pointer-events: none;
+}
+
+.creator-rotate-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-rotate {
+  width: 36px;
+  height: 36px;
+  background: #004a95;
+  color: #fff;
+  border: 2px solid #000;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  box-shadow: 0 3px 0 #002d5e;
+}
+
+.btn-rotate:hover {
+  background: #0066cc;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #002d5e;
+}
+
+.btn-rotate:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #002d5e;
+}
+
+.rotate-label {
+  font-size: 0.7rem;
+  color: #666;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.creator-name-input {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.creator-name-input label {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #004a95;
+  text-transform: uppercase;
+}
+
+.creator-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 3px solid #004a95;
+  border-radius: 6px;
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #333;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.creator-input:focus {
+  border-color: #0066cc;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.2);
+}
+
+.creator-input::placeholder {
+  color: #aaa;
+  font-weight: normal;
+}
+
+/* RIGHT: OPTIONS */
+.creator-options {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.creator-gender-row {
+  display: flex;
+  gap: 0;
+  border-bottom: 3px solid #000;
+}
+
+.gender-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: #e0e0e0;
+  font-family: 'Ubuntu Condensed', sans-serif;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.gender-btn:first-child {
+  border-right: 2px solid #000;
+}
+
+.gender-btn.active {
+  background: #004a95;
+  color: #fff;
+}
+
+.gender-btn:hover:not(.active) {
+  background: #ccc;
+}
+
+.creator-tabs {
+  display: flex;
+  background: #f0f0f0;
+  border-bottom: 3px solid #000;
+  gap: 0;
+}
+
+.creator-tab {
+  flex: 1;
+  padding: 10px 5px;
+  border: none;
+  border-right: 1px solid #ddd;
+  background: transparent;
+  font-family: 'Ubuntu Condensed', sans-serif;
+  font-size: 0.75rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: #666;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+
+.creator-tab:last-child {
+  border-right: none;
+}
+
+.creator-tab.active {
+  background: #fff;
+  color: #004a95;
+  box-shadow: inset 0 -3px 0 #004a95;
+}
+
+.creator-tab:hover:not(.active) {
+  background: #e8e8e8;
+}
+
+.creator-tab-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+  background: #fff;
+}
+
+.creator-section h4 {
+  font-family: 'Ubuntu Condensed', sans-serif;
+  font-size: 0.8rem;
+  color: #004a95;
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #e0e8f0;
+}
+
+.creator-color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.color-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid #ccc;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.color-swatch:hover {
+  transform: scale(1.15);
+  border-color: #666;
+}
+
+.color-swatch.active {
+  border-color: #004a95;
+  box-shadow: 0 0 0 3px rgba(0, 74, 149, 0.3), 0 2px 8px rgba(0,0,0,0.2);
+  transform: scale(1.1);
+}
+
+.creator-item-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.creator-item-btn {
+  padding: 10px 5px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  background: #f8f8f8;
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 0.72rem;
+  font-weight: bold;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.creator-item-btn:hover {
+  background: #e8f0ff;
+  border-color: #88b;
+  transform: translateY(-1px);
+}
+
+.creator-item-btn.active {
+  background: #004a95;
+  color: #fff;
+  border-color: #003366;
+  box-shadow: 0 2px 6px rgba(0, 74, 149, 0.3);
+}
+
+/* FOOTER */
+.creator-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-top: 4px solid #000;
+  background: #f0f0f0;
+}
+
+
+
+/* AVATAR SHADOW */
+.avatar-shadow {
+  position: absolute;
+  top: 64px;
+  left: 64px;
+  transform: translate(-50%, -50%);
+  width: 72px;
+  height: 72px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.15) 50%, transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* AVATAR CLICK FEEDBACK */
+.iso-avatar:active {
+  transform: scale(0.95);
+}
+
+
+
+/* AVATAR SELECTION RING */
+.iso-avatar.selected::before {
+  content: '';
+  position: absolute;
+  top: 64px;
+  left: 64px;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #fff;
+  animation: ringPulse 1s infinite;
+}
+
+@keyframes ringPulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+
